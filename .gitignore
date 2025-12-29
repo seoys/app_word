@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnpm-store
+
+# Production
+build/
+dist/
+
+# Misc
+.DS_Store
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# SvelteKit
+.svelte-kit/

@@ -1,0 +1,22 @@
+{
+    "name": "app-word-backend",
+    "version": "1.0.0",
+    "description": "Backend for Kids Vocabulary App",
+    "main": "server.js",
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js",
+        "test": "vitest"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.19.2"
+    },
+    "devDependencies": {
+        "supertest": "^7.0.0",
+        "vitest": "^1.6.0"
+    }
+}

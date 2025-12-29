@@ -1,0 +1,49 @@
+name: Deploy App
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install Dependencies (Backend)
+        run: |
+          cd backend
+          pnpm install
+
+      - name: Test Backend
+        run: |
+            cd backend
+            pnpm test
+
+      - name: Install Dependencies (Frontend)
+        run: |
+          cd frontend
+          pnpm install
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          pnpm run build
+
+      - name: Test Frontend (Placeholder)
+        run: |
+            cd frontend
+            pnpm test run
